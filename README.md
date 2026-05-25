@@ -31,5 +31,3 @@ export function useVideoObserver(
     };
   }, [ref]);
 } 
-
-Cơ chế sẽ là lấy video hiện tại bằng useRef sau đó dùng useEffect để kiểm tra sự thay đổi nếu video chiếm 70% màn hình thì play ngược lại video sẽ bị pause
