@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Cơ chế sẽ là lấy video hiện tại bằng useRef sau đó dùng useEffect để kiểm tra sự thay đổi nếu video chiếm 70% màn hình thì play ngược lại video sẽ bị pause
 
-## Getting Started
+"use client"
+import { useEffect } from "react";
 
-First, run the development server:
+export function useVideoObserver(
+  ref: React.RefObject<HTMLVideoElement | null>
+) {
+  useEffect(() => {
+    const video = ref.current;
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+    if (!video) return;
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play();
+        } else {
+          video.pause();
+        }
+      },
+      {
+        threshold: 0.7,
+      }
+    );
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+    observer.observe(video);
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+    return () => {
+      observer.disconnect();
+    };
+  }, [ref]);
+} 
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Cơ chế sẽ là lấy video hiện tại bằng useRef sau đó dùng useEffect để kiểm tra sự thay đổi nếu video chiếm 70% màn hình thì play ngược lại video sẽ bị pause
